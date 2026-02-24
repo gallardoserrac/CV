@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae</title>
+    <style>
+    
+        :root{
+
+            --color-primario: #2c3e50;
+            --color-secundario: #3498db;
+            --color-claro: #ecf0f1;
+            --color-oscuro: #2c3e50;
+            --color-texto: #333;
+            --color-texto-claro: #777;
+            --borde-redondeado: 8px;
+            --sombra-caja: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        *{
+
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+        
+        body{
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-texto);
+            background-color: #f5f7fa;
+            padding: 20px;
+
+        }
+        
+        .contenedor-cv{
+
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-caja);
+            overflow: hidden;
+
+        }
+        
+        header{
+
+            background: var(--color-primario);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+
+        }
+        
+        h1{
+
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+
+        }
+        
+        .titulo-perfil{
+
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+
+        }
+        
+        .contenido-principal{
+
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 30px;
+
+        }
+        
+        @media (min-width: 768px){
+
+            .contenido-principal{
+
+                grid-template-columns: 300px 1fr;
+
+            }
+
+        }
+        
+        .barra-lateral{
+
+            background: var(--color-claro);
+            padding: 20px;
+            border-radius: var(--borde-redondeado);
+
+        }
+        
+        .seccion-principal{
+
+            background: white;
+
+        }
+        
+        section{
+
+            margin-bottom: 25px;
+
+        }
+        
+        h2{
+
+            color: var(--color-secundario);
+            border-bottom: 2px solid var(--color-secundario);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+
+        }
+        
+        h3{
+
+            margin: 15px 0 8px;
+            color: var(--color-primario);
+
+        }
+        
+        p{
+
+            margin-bottom: 10px;
+
+        }
+        
+        .informacion-contacto{
+
+            list-style: none;
+
+        }
+        
+        .informacion-contacto li{
+
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+
+        }
+        
+        .informacion-contacto li:before{
+
+            content: "•";
+            color: var(--color-secundario);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+
+        }
+        
+        .lista-habilidades{
+
+            list-style: none;
+
+        }
+        
+        .lista-habilidades li{
+
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+        }
+        
+        .habilidades-tecnicas{
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+        }
+        
+        .etiqueta-habilidad{
+
+            background: var(--color-claro);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+
+        }
+        
+        .item-experiencia{
+
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+
+        }
+        
+        .item-experiencia:last-child{
+
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+
+        }
+        
+        .fecha{
+
+            font-style: italic;
+            color: var(--color-texto-claro);
+            margin-bottom: 5px;
+
+        }
+        
+        .informacion-adicional{
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+
+        }
+        
+        .etiqueta-informacion{
+
+            background: var(--color-secundario);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+
+        }
+        
+        footer{
+
+            text-align: center;
+            padding: 20px;
+            background: var(--color-claro);
+            color: var(--color-texto-claro);
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+
+        }
+        
+        @media print{
+
+            cuerpo{
+
+                background: white;
+                padding: 0;
+
+            }
+            
+            .contenedor-cv{
+
+                box-shadow: none;
+                border-radius: 0;
+
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor-cv">
+
+        <header>
+
+            <h1>Carlos Gallardo Serra</h1>
+            <div class="titulo-perfil">Desarrollador Web</div>
+
+        </header>
+        
+        <div class="contenido-principal">
+
+            <aside class="barra-lateral">
+
+                <seccion>
+
+                    <h2>Perfil Profesional</h2>
+                    <p>Apasionado por la tecnologia y la innovacion. Me gusta explorar las ultimas tendencias en software, dispositivos y entornos tecnológicos, manteniendome siempre actualizado. Disfruto resolviendo retos, creando soluciones prácticas y compartiendo conocimientos con los demas.</p>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Contacto</h2>
+                    <ul class="informacion-contacto">
+                        <li>gallardoserrac@gmail.com</li>
+                        <li>64420547046113 - Moncada (Valencia)</li>
+                        <li>02/05/2025</li>
+                        <li>https://github.com/gallardoserrac</li>
+                    </ul>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Habilidades</h2>
+                    <ul class="lista-habilidades">
+                        <li>Gestión eficaz de proyectos y organizacion de tareas bajo presión</li>
+                        <li>Pensamiento analitico y resolución de problemas con enfoque practico</li>
+                        <li>Trabajo en equipo colaborativo y comunicación clara</li>
+                        <li>Compromiso con el aprendizaje continuo y la mejora tecnica</li>
+                    </ul>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Otros Datos</h2>
+                    <div class="informacion-adicional">
+                        <span class="etiqueta-informacion">Incorporacion inmediata</span>
+                        <span class="etiqueta-informacion">Carnet de conducir</span>
+                        <span class="etiqueta-informacion">Presencial e hibrido</span>
+                    </div>
+
+                </seccion>
+
+            </aside>
+            
+            <main class="seccion-principal">
+
+                <seccion>
+
+                    <h2>Formacion</h2>
+
+                    <div class="item-experiencia">
+                        <h3>Tecnico en Cuidados Auxiliares de Enfermeria</h3>
+                        <div class="fecha">Colegio diocesano San José - 2019</div>
+
+                    </div>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Experiencia</h2>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Desarrollo de Pagina web personal</h3>
+                        <p>Desarrollē una pāgina web personal responsive utilizando HTML5, CSS3 y JavaScript para presentar miperfil profesional, habilidades y proyectos. Implemente diseno adaptable mediante Flexbox y enlaces a mi repositorio de GitHub.</p>
+
+                    </div>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Script simulacion partido baloncesto</h3>
+                        <p>Creé un script en JavaScript que simula dinámicamente el desarrolloo de un1partido deebaloncesto, incluyendo puntuacion aleatoria por cuartos, validación de reglas básicas y visualización en tiempo real en el navegador.</p>
+
+                    </div>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Calculadora interactiva con JavaScript</h3>
+                        <p>Disene e implementé una calculadora funcional con interfaz graficaautilizandoHTMLL, CSS y JavaScript. Incluye operaciones aritméticas básicas, manejo de errores (como división por cero) y una interfaz limpia y usable.</p>
+
+                    </div>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Desarrollo Script para automatizacion Python</h3>
+                        <p>Desarrollé un script en Python para automatizar tareas repetitivas (como renombrar archivos, extraer datos de formatos estructurados o respaldar carpetas).</p>
+
+                    </div>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Idiomas</h2>
+
+                    <div class="item-experiencia">
+
+                        <h3>Castellano</h3>
+                        <p>Nativo</p>
+
+                    </div>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Valenciano</h3>
+                        <p>Nativo</p>
+
+                    </div>
+                    
+                    <div class="item-experiencia">
+
+                        <h3>Ingles</h3>
+                        <p>B1 (Intermedio)</p>
+
+                    </div>
+
+                </seccion>
+                
+                <seccion>
+
+                    <h2>Habilidades Tecnicas</h2>
+
+                    <div class="habilidades-tecnicas">
+                        <span class="etiqueta-habilidad">Python</span>
+                        <span class="etiqueta-habilidad">CSS</span>
+                        <span class="etiqueta-habilidad">HTML</span>
+                    </div>
+
+                </seccion>
+            </main>
+        </div>
+        
+        <footer>
+
+            <p>Curriculum Vitae-2026</p>
+
+        </footer>
+        
+    </div>
+</body>
+</html>
